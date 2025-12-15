@@ -1,0 +1,26 @@
+{
+  "build" : {
+      "dockerfile": "Dockerfile"
+  },
+  "mounts": [
+      "source=/var/run/docker.sock,target=/var/run/docker-host.sock,type=bind"
+  ],
+  "runArgs": [
+      "--add-host=host.docker.internal:host-gateway",
+      "--privileged"
+  ],
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      },
+      "extensions": [
+        "ms-vscode.vscode-typescript-next"
+      ]
+    }
+  },
+  "postCreateCommand": "echo 'Dev container ready'",
+  "features": {
+  "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  }
+}
