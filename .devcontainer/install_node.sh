@@ -29,19 +29,18 @@ export NVM_DIR="$HOME/.nvm"
 
 # Install Node.js
 log_step "Installing Node.js ${NODE_VERSION}..."
-nvm install ${NODE_VERSION}
-nvm use ${NODE_VERSION}
-nvm alias default ${NODE_VERSION}
+nvm install "${NODE_VERSION}"
+nvm use "${NODE_VERSION}"
+nvm alias default "${NODE_VERSION}"
 
 # Create global symlinks for Node.js binaries
 log_step "Creating global symlinks..."
 NODE_PATH=$(nvm which current)
-NPM_PATH=$(dirname "$NODE_PATH")/npm
-YARN_PATH=$(dirname "$NODE_PATH")/yarn
+NODE_DIR=$(dirname "$NODE_PATH")
 
 ln -sf "$NODE_PATH" /usr/local/bin/node
-ln -sf "$NPM_PATH" /usr/local/bin/npm
-ln -sf "$YARN_PATH" /usr/local/bin/yarn
+ln -sf "$NODE_DIR/npm" /usr/local/bin/npm
+ln -sf "$NODE_DIR/yarn" /usr/local/bin/yarn
 
 # Verify Node.js installation
 log_step "Verifying installation..."
