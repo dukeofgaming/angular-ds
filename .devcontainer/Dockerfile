@@ -7,6 +7,7 @@ ARG PYTHON_VERSION_MAJOR=3
 ARG PYTHON_VERSION_MINOR=13
 ARG PYTHON_VERSION_PATCH=9
 ARG NODE_VERSION=24.11
+ARG NVM_VERSION=v0.40.1
 
 # Avoid interactive prompts during package installs
 ENV DEBIAN_FRONTEND=noninteractive
@@ -31,3 +32,11 @@ ENV PYTHON_VERSION=${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}.${PYTHON_VERS
 COPY install_python.sh /tmp/install_python.sh
 RUN chmod +x /tmp/install_python.sh \
     && /tmp/install_python.sh
+
+# Node.js
+ENV NODE_VERSION=${NODE_VERSION}
+ENV NVM_VERSION=${NVM_VERSION}
+
+COPY install_node.sh /tmp/install_node.sh
+RUN chmod +x /tmp/install_node.sh \
+    && /tmp/install_node.sh
