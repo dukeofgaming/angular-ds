@@ -41,7 +41,9 @@ log_step "Configuring..."
 ./configure
 
 log_step "Building..."
-make -j"$(nproc)"
+# Use nproc if available, otherwise default to 2 jobs
+JOBS=$(nproc 2>/dev/null || echo 2)
+make -j"$JOBS"
 
 log_step "Installing..."
 make altinstall
