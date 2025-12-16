@@ -40,6 +40,7 @@ NODE_DIR=$(dirname "$NODE_PATH")
 
 ln -sf "$NODE_PATH" /usr/local/bin/node
 ln -sf "$NODE_DIR/npm" /usr/local/bin/npm
+ln -sf "$NODE_DIR/npx" /usr/local/bin/npx
 ln -sf "$NODE_DIR/yarn" /usr/local/bin/yarn
 
 # Verify Node.js installation

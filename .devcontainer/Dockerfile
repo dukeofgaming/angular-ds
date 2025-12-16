@@ -40,3 +40,8 @@ ENV NVM_VERSION=${NVM_VERSION}
 COPY install_node.sh /tmp/install_node.sh
 RUN chmod +x /tmp/install_node.sh \
     && /tmp/install_node.sh
+
+# Playwright
+COPY install_playwright.sh /tmp/install_playwright.sh
+RUN chmod +x /tmp/install_playwright.sh \
+    && PATH="/usr/local/bin:$PATH" /tmp/install_playwright.sh
