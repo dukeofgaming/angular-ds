@@ -8,9 +8,6 @@ log_step() {
 
 set -e
 
-# Ensure we can find npm and related tools
-export PATH="/usr/local/bin:$PATH"
-
 # Source nvm environment like in the Node.js script
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"

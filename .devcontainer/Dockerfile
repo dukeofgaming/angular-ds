@@ -12,6 +12,9 @@ ARG NVM_VERSION=v0.40.1
 # Avoid interactive prompts during package installs
 ENV DEBIAN_FRONTEND=noninteractive
 
+# Set PATH to include /usr/local/bin for all subsequent commands
+ENV PATH="/usr/local/bin:$PATH"
+
 # Update and install basic tools
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
@@ -44,9 +47,14 @@ RUN chmod +x /tmp/install_node.sh \
 # TypeScript
 COPY install_typescript.sh /tmp/install_typescript.sh
 RUN chmod +x /tmp/install_typescript.sh \
-    && PATH="/usr/local/bin:$PATH" /tmp/install_typescript.sh
+    && /tmp/install_typescript.sh
 
 # Playwright
 COPY install_playwright.sh /tmp/install_playwright.sh
 RUN chmod +x /tmp/install_playwright.sh \
-    && PATH="/usr/local/bin:$PATH" /tmp/install_playwright.sh
+    && /tmp/install_playwright.sh
+
+# Angular CLI
+COPY install_angular.sh /tmp/install_angular.sh
+RUN chmod +x /tmp/install_angular.sh \
+    && /tmp/install_angular.sh
