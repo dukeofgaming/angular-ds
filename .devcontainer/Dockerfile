@@ -41,6 +41,11 @@ COPY install_node.sh /tmp/install_node.sh
 RUN chmod +x /tmp/install_node.sh \
     && /tmp/install_node.sh
 
+# TypeScript
+COPY install_typescript.sh /tmp/install_typescript.sh
+RUN chmod +x /tmp/install_typescript.sh \
+    && PATH="/usr/local/bin:$PATH" /tmp/install_typescript.sh
+
 # Playwright
 COPY install_playwright.sh /tmp/install_playwright.sh
 RUN chmod +x /tmp/install_playwright.sh \

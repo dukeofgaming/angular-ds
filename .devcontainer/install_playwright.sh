@@ -8,9 +8,6 @@ log_step() {
 
 set -e
 
-log_step "Installing TypeScript globally..."
-npm install -g typescript
-
 log_step "Installing Playwright globally..."
 npm install -g @playwright/test
 
