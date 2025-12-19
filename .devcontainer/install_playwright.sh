@@ -17,6 +17,9 @@ npx playwright install
 log_step "Installing Playwright system dependencies..."
 npx playwright install-deps
 
+log_step "Installing Chromium for Playwright..."
+npx playwright install chromium
+
 log_step "Verifying installations..."
 npx playwright --version
 npm list -g --depth=0

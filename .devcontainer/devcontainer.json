@@ -16,7 +16,10 @@
       },
       "extensions": [
         "ms-vscode.vscode-typescript-next",
-        "Angular.ng-template"
+        "Angular.ng-template",
+        "ms-vscode-remote.remote-containers",
+        "ms-playwright.playwright",
+        "dbaeumer.vscode-eslint"
       ]
     }
   },
