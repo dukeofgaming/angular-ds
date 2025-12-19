@@ -58,3 +58,8 @@ RUN chmod +x /tmp/install_playwright.sh \
 COPY install_angular.sh /tmp/install_angular.sh
 RUN chmod +x /tmp/install_angular.sh \
     && /tmp/install_angular.sh
+
+# RUN wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb \
+#     && apt-get update \
+#     && apt-get install -y ./google-chrome-stable_current_amd64.deb \
+#     && rm google-chrome-stable_current_amd64.deb 
